@@ -371,5 +371,323 @@
                 </div>
                 <p class="text-[11px] text-slate-400 mt-1.5">Upah karyawan/pemilik untuk memproduksi 1 batch ini.</p>
               </div>
+                <div>
+                <label for="input-batch-qty" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
+                  Jumlah Hasil Produksi (Unit)
+                </label>
+                <div class="relative">
+                  <input type="number" id="input-batch-qty" min="1" step="1" value="50" class="w-full pl-4 pr-14 py-3 rounded-xl bg-blue-50/60 border border-blue-200 text-blue-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all" />
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-blue-600">Unit</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1.5">Total kemasan/pcs jadi dari bahan di atas.</p>
+              </div>
+            </div>
+          </div>
 
+          <!-- Card C: Biaya Overhead Pabrik -->
+          <div class="motion-card bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm">
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">3</div>
+                <div>
+                  <h3 class="font-heading font-bold text-lg text-slate-900">Biaya Overhead Produksi</h3>
+                  <p class="text-xs text-slate-500">Kemasan, listrik, gas, penyusutan alat per batch</p>
+                </div>
+              </div>
+              <button type="button" id="btn-add-overhead" class="motion-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Tambah Biaya</span>
+              </button>
+            </div>
+
+            <!-- Container Baris Overhead -->
+            <div id="overhead-list" class="space-y-3"></div>
+
+            <!-- Subtotal Overhead -->
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-sm">
+              <span class="font-medium text-slate-600">Subtotal Biaya Overhead:</span>
+              <span id="subtotal-overhead" class="font-heading font-bold text-base text-sky-700">Rp 0</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Kolom Kanan: Ringkasan Hasil HPP Real-time (5 Kolom) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="motion-card rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-blue-900 text-white p-7 sm:p-8 shadow-soft-blue relative overflow-hidden">
+            <!-- Dekorasi lingkaran -->
+            <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-blue-500/20 blur-2xl pointer-events-none"></div>
+
+            <div class="relative">
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold">
+                  Hasil Perhitungan HPP
+                </span>
+                <span id="display-batch-badge" class="text-xs font-medium text-blue-300">50 Unit / Batch</span>
+              </div>
+
+              <!-- Angka Utama: HPP per Unit -->
+              <div class="mb-7">
+                <p class="text-sm text-blue-200 font-medium mb-1">HPP (Modal Bersih) per Unit</p>
+                <div id="output-hpp-unit" class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white">
+                  Rp 0
+                </div>
+                <p class="text-xs text-blue-300/80 mt-2">
+                  Angka ini adalah batas bawah harga modal Anda sebelum mengambil keuntungan.
+                </p>
+              </div>
+
+              <!-- Rincian Komposisi Biaya -->
+              <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/10 space-y-3.5 mb-6">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="text-blue-100">Total Bahan Baku</span>
+                  <span id="summary-mat" class="font-semibold text-white">Rp 0</span>
+                </div>
+                <div class="flex items-center justify-between text-sm">
+                  <span class="text-blue-100">Tenaga Kerja Langsung</span>
+                  <span id="summary-labor" class="font-semibold text-white">Rp 0</span>
+                </div>
+                <div class="flex items-center justify-between text-sm">
+                  <span class="text-blue-100">Biaya Overhead</span>
+                  <span id="summary-overhead" class="font-semibold text-white">Rp 0</span>
+                </div>
+                <div class="pt-3 border-t border-white/15 flex items-center justify-between">
+                  <span class="text-sm font-semibold text-blue-200">Total Modal 1 Batch</span>
+                  <span id="output-total-production" class="font-heading font-bold text-lg text-sky-300">Rp 0</span>
+                </div>
+              </div>
+
+              <!-- Proporsi Visual Bar -->
+              <div>
+                <div class="flex justify-between text-[11px] font-medium text-blue-200 mb-1.5">
+                  <span>Komposisi Biaya Produksi</span>
+                  <span id="composition-label">Bahan • Tenaga • Overhead</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden flex">
+                  <div id="bar-mat" class="bg-blue-400 h-full transition-all duration-500" style="width: 60%"></div>
+                  <div id="bar-labor" class="bg-indigo-400 h-full transition-all duration-500" style="width: 20%"></div>
+                  <div id="bar-overhead" class="bg-sky-300 h-full transition-all duration-500" style="width: 20%"></div>
+                </div>
+                <div class="flex items-center gap-4 mt-2.5 text-[11px] text-blue-200">
+                  <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-400"></span>Bahan</span>
+                  <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-400"></span>Tenaga</span>
+                  <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-300"></span>Overhead</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN 2: REKOMENDASI HARGA JUAL IDEAL                    -->
+    <!-- ========================================================= -->
+    <section id="section-harga" class="scroll-mt-24 pt-6 border-t border-slate-200/80">
+      <div class="mb-8">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">Langkah 02</span>
+        <h2 class="gsap-scroll-title font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900">
+          Rekomendasi Harga Jual Ideal
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+          Tentukan target margin keuntungan dan perhitungkan potongan biaya admin marketplace/aplikasi ojol agar profit bersih tetap aman.
+        </p>
+      </div>
+
+      <!-- Kontrol Margin & Biaya Admin -->
+      <div class="motion-card bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <!-- HPP Referensi (Bisa override manual) -->
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="input-hpp-override" class="text-xs font-bold uppercase tracking-wider text-slate-600">HPP Acuan per Unit</label>
+              <button type="button" id="btn-sync-hpp" class="text-[11px] font-semibold text-blue-600 hover:underline">Sinkronkan Otomatis</button>
+            </div>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">Rp</span>
+              <input type="number" id="input-hpp-override" min="0" step="100" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 font-bold text-base focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1.5">Otomatis terisi dari Langkah 1 (bisa diubah manual).</p>
+          </div>
+
+          <!-- Slider Target Margin Keuntungan -->
+          <div class="bg-blue-50/60 p-4 rounded-2xl border border-blue-100">
+            <div class="flex items-center justify-between mb-2">
+              <label for="slider-margin" class="text-xs font-bold uppercase tracking-wider text-blue-900">Target Margin Profit</label>
+              <div class="flex items-center gap-1 bg-white px-2.5 py-1 rounded-lg border border-blue-200">
+                <input type="number" id="input-margin-num" min="5" max="300" value="50" class="w-12 text-right font-heading font-extrabold text-sm text-blue-700 focus:outline-none" />
+                <span class="text-xs font-bold text-blue-600">%</span>
+              </div>
+            </div>
+            <input type="range" id="slider-margin" min="5" max="200" value="50" class="w-full my-2" />
+            <div class="flex justify-between text-[11px] text-blue-700/70 font-medium">
+              <span>10% (Tipis)</span>
+              <span>50% (Ideal)</span>
+              <span>150%+ (Tinggi)</span>
+            </div>
+          </div>
+
+          <!-- Biaya Admin Platform / Marketplace -->
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+            <div class="flex items-center justify-between mb-2">
+              <label for="input-platform-fee" class="text-xs font-bold uppercase tracking-wider text-slate-600">Biaya Admin Platform</label>
+              <span class="text-[11px] font-medium text-slate-500">Opsional (%)</span>
+            </div>
+            <div class="relative">
+              <input type="number" id="input-platform-fee" min="0" max="50" step="0.5" value="0" class="w-full pl-4 pr-10 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 font-bold text-base focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">%</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1.5">Misal: 0% (jual langsung) atau 10–20% (Shopee/GoFood).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Kartu Opsi Strategi Harga -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Opsi 1: Harga Kompetitif -->
+        <div class="motion-card bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">Strategi Kompetitif</span>
+              <span id="badge-margin-low" class="text-xs font-bold text-slate-500">Margin 25%</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-1">Rekomendasi Harga Jual</p>
+            <div id="price-tier-low" class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 mb-4">Rp 0</div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-5">
+              Cocok untuk penetrasi pasar baru, promo pembukaan toko, atau bersaing ketat di marketplace.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-500">Profit Bersih / Unit:</span>
+              <span id="profit-unit-low" class="font-bold text-emerald-600">Rp 0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Est. Profit / Batch:</span>
+              <span id="profit-batch-low" class="font-bold text-slate-800">Rp 0</span>
+            </div>
+            <button type="button" data-tier="low" class="select-price-btn motion-btn mt-3 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition-colors">
+              Gunakan Harga Ini ke BEP
+            </button>
+          </div>
+        </div>
+
+        <!-- Opsi 2: Harga Ideal (Rekomendasi Utama) -->
+        <div class="motion-card rounded-3xl p-6 sm:p-7 bg-gradient-to-b from-blue-600 to-blue-800 text-white shadow-soft-blue ring-4 ring-blue-600/15 flex flex-col justify-between relative">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+            ⭐ Rekomendasi Utama
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4 mt-1">
+              <span class="px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">Harga Ideal Anda</span>
+              <span id="badge-margin-ideal" class="text-xs font-bold text-blue-200">Margin 50%</span>
+            </div>
+            <p class="text-xs text-blue-200 mb-1">Harga Jual Optimal (Sudah Termasuk Admin)</p>
+            <div id="price-tier-ideal" class="font-heading font-extrabold text-3xl sm:text-4xl text-white mb-4">Rp 0</div>
+            <p class="text-xs text-blue-100 leading-relaxed mb-5">
+              Keseimbangan terbaik antara daya beli pelanggan dan kesehatan arus kas untuk pengembangan bisnis.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-white/15 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-blue-200">Profit Bersih / Unit:</span>
+              <span id="profit-unit-ideal" class="font-bold text-amber-300 text-sm">Rp 0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-blue-200">Est. Profit / Batch:</span>
+              <span id="profit-batch-ideal" class="font-bold text-white text-sm">Rp 0</span>
+            </div>
+            <button type="button" data-tier="ideal" class="select-price-btn motion-btn mt-3 w-full py-2.5 rounded-xl bg-white hover:bg-blue-50 text-blue-800 font-bold text-xs shadow-sm transition-colors">
+              ✓ Dipakai di Kalkulator BEP
+            </button>
+          </div>
+        </div>
+
+        <!-- Opsi 3: Harga Premium -->
+        <div class="motion-card bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">Strategi Premium</span>
+              <span id="badge-margin-high" class="text-xs font-bold text-indigo-600">Margin 90%</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-1">Rekomendasi Harga Jual</p>
+            <div id="price-tier-high" class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 mb-4">Rp 0</div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-5">
+              Ideal untuk produk dengan kemasan eksklusif, nilai tambah unik, atau target segmen menengah ke atas.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-500">Profit Bersih / Unit:</span>
+              <span id="profit-unit-high" class="font-bold text-emerald-600">Rp 0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Est. Profit / Batch:</span>
+              <span id="profit-batch-high" class="font-bold text-slate-800">Rp 0</span>
+            </div>
+            <button type="button" data-tier="high" class="select-price-btn motion-btn mt-3 w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-semibold text-xs transition-colors">
+              Gunakan Harga Ini ke BEP
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN 3: KALKULATOR BEP (BREAK-EVEN POINT / TITIK IMPAS) -->
+    <!-- ========================================================= -->
+    <section id="section-bep" class="scroll-mt-24 pt-6 border-t border-slate-200/80">
+      <div class="mb-8">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">Langkah 03</span>
+        <h2 class="gsap-scroll-title font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900">
+          Kalkulator BEP (Break-Even Point / Titik Impas)
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+          Hitung berapa banyak produk yang harus terjual setiap bulan untuk menutup seluruh biaya operasional tetap sebelum mulai mencetak laba bersih.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Form Input BEP (5 Kolom) -->
+        <div class="lg:col-span-5 motion-card bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm space-y-5">
+          <div>
+            <label for="input-fixed-cost" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+              Total Biaya Tetap Bulanan (Fixed Cost)
+            </label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">Rp</span>
+              <input type="number" id="input-fixed-cost" min="0" step="50000" value="3500000" class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-bold text-base focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all" />
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1.5">Contoh: Sewa tempat/ruko, gaji admin tetap, kuota internet, listrik dasar bulanan.</p>
+          </div>
+
+          <div>
+            <label for="input-bep-var-cost" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+              Biaya Variabel per Unit (HPP)
+            </label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">Rp</span>
+              <input type="number" id="input-bep-var-cost" min="0" step="100" class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all" />
+            </div>
+          </div>
+
+          <div>
+            <label for="input-bep-sell-price" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+              Harga Jual Bersih per Unit
+            </label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">Rp</span>
+              <input type="number" id="input-bep-sell-price" min="0" step="100" class="w-full pl-10 pr-4 py-3 rounded-xl bg-blue-50/60 border border-blue-200 text-blue-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all" />
+            </div>
+          </div>
+
+          <!-- Simulasi Target Penjualan Bulanan -->
+          <div class="pt-4 border-t border-slate-100">
+            <div class="flex
      
